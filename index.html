@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud Agent Task Board</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="app-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Demo app</p>
+          <h1 id="app-title">Cloud Agent Task Board</h1>
+          <p>
+            Track a short setup checklist, mark work complete, and see progress
+            update instantly.
+          </p>
+        </div>
+
+        <aside class="summary-card" aria-label="Checklist completion summary">
+          <div>
+            <h2>Setup progress</h2>
+            <p class="status-line">
+              <span id="completed-count">0</span> of
+              <span id="total-count">0</span> tasks complete
+            </p>
+          </div>
+          <div
+            id="progress-bar"
+            class="progress-ring"
+            role="progressbar"
+            aria-label="Setup progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            style="--progress: 0%"
+          >
+            <strong id="progress-percent">0%</strong>
+          </div>
+        </aside>
+      </section>
+
+      <section class="task-panel" aria-labelledby="tasks-title">
+        <header>
+          <div>
+            <p class="eyebrow">Checklist</p>
+            <h2 id="tasks-title">Environment setup tasks</h2>
+          </div>
+          <button id="reset-button" class="button secondary" type="button">Reset demo</button>
+        </header>
+
+        <form id="task-form" class="add-task">
+          <label class="visually-hidden" for="task-input">Task description</label>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            placeholder="Add a task to the setup checklist"
+            autocomplete="off"
+          >
+          <button class="button" type="submit">Add task</button>
+        </form>
+
+        <p id="empty-state" class="status-line" hidden>No tasks yet. Add one to begin.</p>
+        <ul id="task-list" class="task-list" aria-label="Setup checklist"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
